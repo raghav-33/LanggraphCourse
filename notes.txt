@@ -1,6 +1,7 @@
 ## persistance
 Define : - Ability to save and restore the "state" of workflow over a time in things like DBs, text files , in ram  etc.
 not store only final values but also intermediate values (value at every node)
+*** Definition : Persistence in LangGraph means saving the graph's state (data) so it is not lost when execution stops.
 suppose our workflow crash at node 3 ,but due to it next time we can resume converstion from where it crashes : FAULT TOLERANCE.
 chatgpt like working start new chat or continue previous chat.
 Persistence = Permanent storage → Available even after restart.
@@ -50,6 +51,21 @@ Component that saves and loads those checkpoints
 (iv) Redis checkpointer : store in Redis , fast , can configured for persistance
 
 ########################################################################################################################################################################
+ State vs persistance Vs Checkpointer Vs Memory Vs Reducer
+
+ @ State : State is the shared data that passes between LangGraph nodes.
+ @ Persistance : Ability to save and restore the "state" of workflow over a time.
+ @ Checkpointer : The component that implements persistence . Types: InMemorySaver , SQlite Checkpointer, Postgree SQL checkpointer, Redis checkpointer.
+ @ Reducer : How state updates are combined with existing State value , Otherwise Vanish when application refresh.
+ @ Memory : Stores useful information across conversations
+            2 Types : (i). Short Term (ii). Long Term
+            (i). Short Term  : - Conversation context within a thread, commonly maintained through state and checkpointing.
+            (ii). Long-term memory: Information retained across threads, commonly maintained using a Store.
+ 
+ 
+
+
+#######################################################################################################################################################################3
 
 ## Streaming
 What problem exist before it ?
